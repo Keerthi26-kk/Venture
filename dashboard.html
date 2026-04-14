@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VentureVitals</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>VV</h2>
+  <ul>
+    <li class="active">Dashboard</li>
+    <li>Analytics</li>
+    <li>Reports</li>
+    <li>Settings</li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="topbar">
+    <h1>VentureVitals</h1>
+    <p>Startup Strategic Health Dashboard</p>
+  </div>
+
+  <!-- LOADING BAR -->
+  <div class="loader"></div>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <div class="card">
+      <h3>Business Health</h3>
+      <p class="value">0.38</p>
+    </div>
+
+    <div class="card">
+      <h3>High Risk Customers</h3>
+      <p class="value">566</p>
+    </div>
+
+    <div class="card wide">
+      <h3>Revenue Forecast</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Customer Segments</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Top Customers</h3>
+      <ul>
+        <li>ID 686 — ₹25,043</li>
+        <li>ID 730 — ₹19,052</li>
+        <li>ID 622 — ₹15,117</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Action Plan</h3>
+      <ul>
+        <li>Improve retention</li>
+        <li>Boost revenue</li>
+        <li>Increase engagement</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* LOADING ANIMATION */
+setTimeout(() => {
+  document.querySelector(".loader").style.width = "0%";
+}, 1500);
+
+/* LINE CHART */
+new Chart(document.getElementById("lineChart"), {
+  type: "line",
+  data: {
+    labels: ["M1","M2","M3","M4","M5","M6"],
+    datasets: [{
+      data: [70000,71000,72000,73500,74500,76000],
+      borderColor: "#00ffff",
+      backgroundColor: "rgba(0,255,255,0.08)",
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false }},
+    scales: {
+      x: { ticks: { color: "#888" }, grid: { display: false }},
+      y: { ticks: { color: "#888" }, grid: { color: "#111" }}
+    }
+  }
+});
+
+/* PIE CHART */
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels: ["A","B","C"],
+    datasets: [{
+      data: [60,30,10],
+      backgroundColor: ["#00ffff","#555","#222"]
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { labels: { color: "#ccc" }}
+    }
+  }
+});
+
+</script>
+
+</body>
+</html>
